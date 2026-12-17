@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020914">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Polo Control</title>
+<style>
+:root{--bg:#020812;--panel:#07182b;--line:#14518a;--blue:#00aaff;--text:#eaf5ff;--muted:#8eb5dc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 34%,#07316a 0%,#03152e 36%,#01050c 75%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 12px;gap:8px}
+h1{font-size:23px;letter-spacing:1.5px;margin:0;color:#dff4ff}header small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.online{border:1px solid #087d61;color:#4fffc0;border-radius:22px;padding:8px 11px;font-size:12px;white-space:nowrap}
+.car{height:235px;display:flex;align-items:center;justify-content:center;text-align:center;margin:4px 0 10px;border-radius:24px;background:linear-gradient(145deg,rgba(0,80,180,.14),rgba(0,0,0,.08));border:1px solid rgba(0,145,255,.16);overflow:hidden}
+.car img{width:100%;height:100%;object-fit:contain}
+.car .placeholder{color:#8eb5dc;font-size:13px;padding:20px}
+.status{background:linear-gradient(110deg,#061a31,#020914);border:1px solid var(--blue);box-shadow:0 0 18px #007acb55;border-radius:20px;text-align:center;padding:15px;font-size:18px;font-weight:700;margin:10px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card,.action{background:linear-gradient(145deg,#0a2039,#020914);border:1px solid #174d7d;border-radius:18px;padding:13px;min-height:88px}
+.card .label{font-size:12px;color:var(--muted);margin-bottom:8px}.card strong{font-size:23px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+button{font:inherit;color:var(--text);cursor:pointer}
+.action{min-height:65px;font-weight:650;color:#bdeaff;font-size:14px}
+.action:active{border-color:var(--blue);box-shadow:0 0 14px #009dff66}
+nav{position:sticky;bottom:0;margin:18px -14px 0;padding:10px 6px calc(10px + env(safe-area-inset-bottom));background:rgba(2,8,18,.94);backdrop-filter:blur(14px);border-top:1px solid #174d7d;display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+nav button{background:none;border:0;color:#8daac8;padding:8px 2px;font-size:11px;border-radius:12px}
+nav button.active{color:#16baff;background:#05213b}
+nav b{display:block;font-size:19px;margin-bottom:4px}
+.page{display:none}.page.active{display:block}
+.note{color:#8eabc8;font-size:12px;line-height:1.45;margin:14px 2px}
+.section-title{font-size:18px;margin:12px 2px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:14px 2px;border-bottom:1px solid #16334f;color:#cfe5fa}
+.pill{font-size:11px;color:#ffc76c;border:1px solid #79551b;border-radius:12px;padding:4px 8px}
+</style>
+</head>
+<body>
+<header><div><h1>POLO CONTROL</h1><small>Volkswagen Polo 9N3 • 2007</small></div><div class="online">● DEMO РЕЖИМ</div></header>
+
+<main>
+<section id="home" class="page active">
+<div class="car"><div class="placeholder">Тут буде твоє фото синього Polo 9N3<br><small>Фото авто не змінюємо</small></div></div>
+<div class="status">◇ Автомобіль під охороною</div>
+<div class="grid">
+ <div class="card"><div class="label">АКУМУЛЯТОР</div><strong>13.5 V</strong></div>
+ <div class="card"><div class="label">ТЕМПЕРАТУРА</div><strong>— °C</strong></div>
+ <div class="card"><div class="label">ПАЛЬНЕ</div><strong>— %</strong></div>
+ <div class="card"><div class="label">ОБЕРТИ</div><strong>0 RPM</strong></div>
+</div>
+<div class="actions">
+ <button class="action" data-demo="Закрити двері">♙ Закрити двері</button>
+ <button class="action" data-demo="Відкрити двері">♧ Відкрити двері</button>
+ <button class="action" data-demo="Відкрити багажник">▱ Багажник</button>
+ <button class="action" data-demo="Увімкнути габарити">☼ Габарити</button>
+</div>
+<p class="note">Демонстраційний режим: ці кнопки поки не надсилають команди автомобілю.</p>
+</section>
+
+<section id="diagnostics" class="page">
+<h2 class="section-title">Діагностика</h2>
+<div class="card"><div class="label">ПІДКЛЮЧЕННЯ OBD2</div><strong style="font-size:17px">Не підключено</strong><p class="note">Після вибору сумісного адаптера тут з'являться доступні параметри та помилки двигуна.</p></div>
+<div class="row"><span>Напруга бортової мережі</span><span>—</span></div>
+<div class="row"><span>Температура охолоджувальної рідини</span><span>—</span></div>
+<div class="row"><span>Оберти двигуна</span><span>—</span></div>
+<div class="row"><span>Коди помилок</span><span>—</span></div>
+</section>
+
+<section id="gps" class="page">
+<h2 class="section-title">GPS автомобіля</h2>
+<div class="card"><div class="label">СТАТУС GPS</div><strong style="font-size:17px">Модуль не підключено</strong><p class="note">Для відстеження авто на відстані потрібен окремий GPS/GSM-пристрій із SIM-карткою та доступом до даних.</p></div>
+</section>
+
+<section id="settings" class="page">
+<h2 class="section-title">Налаштування</h2>
+<div class="row"><span>Автомобіль</span><span>Polo 9N3</span></div>
+<div class="row"><span>Рік</span><span>2007</span></div>
+<div class="row"><span>OBD2</span><span class="pill">Не підключено</span></div>
+<div class="row"><span>Сигналізація</span><span class="pill">Sheriff ZX710/CX710</span></div>
+<p class="note">Сумісність дистанційного керування потрібно перевірити до купівлі будь-якого GSM-модуля.</p>
+</section>
+</main>
+
+<nav>
+<button class="active" data-page="home"><b>⌂</b>Головна</button>
+<button data-page="diagnostics"><b>⌁</b>Діагностика</button>
+<button data-page="gps"><b>◎</b>GPS</button>
+<button data-page="settings"><b>⚙</b>Налаштування</button>
+</nav>
+<script>
+document.querySelectorAll('nav button').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ btn.classList.add('active');document.getElementById(btn.dataset.page).classList.add('active');
+}));
+document.querySelectorAll('[data-demo]').forEach(btn=>btn.addEventListener('click',()=>alert('Демо режим: «'+btn.dataset.demo+'» поки не виконується. Спочатку підключимо сумісне обладнання.')));
+</script>
+</body></html>
